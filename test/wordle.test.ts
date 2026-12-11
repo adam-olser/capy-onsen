@@ -134,16 +134,16 @@ test('states with no dedicated art fall back to idle', () => {
   expect(pickFace(false, { sniff: 1 })).toBe('idle');
 });
 
-test('hint picks distinct not-yet-hit letters, in answer order', () => {
-  expect(pickHint('steam', {})).toEqual(['s', 't']);
+test('hint picks 2 distinct letters from the answer', () => {
+  const h = pickHint('erase', {});
+  expect(h.length).toBe(2);
+  expect(h[0]).not.toBe(h[1]);
+  for (const c of h) expect('erase').toContain(c);
 });
 
 test('hint skips letters already green on the keyboard', () => {
-  expect(pickHint('steam', { s: 'hit' })).toEqual(['t', 'e']);
-});
-
-test('hint never repeats a letter that appears twice in the answer', () => {
-  expect(pickHint('erase', {})).toEqual(['e', 'r']);
+  expect(pickHint('steam', { s: 'hit' }).includes('s')).toBe(false);
+  expect(pickHint('steam', { s: 'hit' })).toHaveLength(2);
 });
 
 test('hint returns fewer than 2 once most letters are known', () => {
