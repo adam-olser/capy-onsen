@@ -229,11 +229,6 @@ export const wordle: WordleGame = {
     this.hintBtn.disabled = true;
     if (!letters.length){ this.hintBtn.textContent = 'HINT · KNOWN'; return; }
     this.hintBtn.textContent = 'HINT · ' + letters.map(c => c.toUpperCase()).join(' ');
-    for (const ch of letters){
-      this.keyState[ch] = 'hit';
-      const k = this.keyEls[ch];
-      if (k){ k.classList.remove('hit', 'near', 'miss'); k.classList.add('hit'); }
-    }
     this.react('hop');
     sfx.match();
   },

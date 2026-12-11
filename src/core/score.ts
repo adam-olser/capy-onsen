@@ -31,14 +31,13 @@ export function mergeKeyState(prev: Mark | undefined, next: Mark): Mark {
   return RANK[next] > RANK[prev ?? 'miss'] || prev == null ? next : prev;
 }
 
-/* Up to `n` distinct letters from `answer` the keyboard doesn't already show
-   as green, in answer order. Fewer come back once most of the word is known. */
+/* Up to `n` random distinct letters from `answer` the keyboard doesn't already
+   show as green. Fewer come back once most of the word is known. */
 export function pickHint(answer: string, keyState: KeyState, n = 2): string[] {
-  const out: string[] = [];
-  for (const ch of answer){
-    if (out.includes(ch) || keyState[ch] === 'hit') continue;
-    out.push(ch);
-    if (out.length >= n) break;
+  const pool = [...new Set(answer)].filter(ch => keyState[ch] !== 'hit');
+  for (let i = pool.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
   }
-  return out;
+  return pool.slice(0, n);
 }
